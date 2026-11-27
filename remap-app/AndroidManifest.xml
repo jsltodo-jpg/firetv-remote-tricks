@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.firetvremap" android:versionCode="6" android:versionName="6">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30"/>
+  <!-- Granted once over ADB (pm grant): lets us read Amazon's "remote button pressed" log. -->
+  <uses-permission android:name="android.permission.READ_LOGS"/>
+  <!-- Projector stick only: reconnect the soundbar on wake (Soundbar.java). -->
+  <uses-permission android:name="android.permission.BLUETOOTH"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <queries>
+    <package android:name="com.amazon.firetv.youtube.tv"/>
+    <package android:name="com.plexapp.android"/>
+    <package android:name="com.hbo.hbonow"/>
+    <package android:name="com.apple.atve.amazon.appletv"/>
+    <package android:name="com.amazon.device.bluetoothkeymaplib"/>
+  </queries>
+  <application android:label="@string/app_name">
+    <service android:name=".RemapService" android:exported="true"
+        android:label="@string/app_name"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService"/>
+      </intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/remap"/>
+    </service>
+  </application>
+</manifest>

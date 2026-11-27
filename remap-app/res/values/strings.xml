@@ -1,0 +1,4 @@
+<resources>
+  <string name="app_name">Remote Remap</string>
+  <string name="desc">Sends the remote\'s four app buttons to YouTube TV, Plex, Max and Apple TV.</string>
+</resources>
