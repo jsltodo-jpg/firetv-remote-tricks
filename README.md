@@ -55,6 +55,10 @@ and by capturing Amazon's own payload: start Equipment Control > Change TV > any
    ./write_to_remote.sh <fire-tv-ip> 0x01 0x40
    ```
 4. The log lines at the end should say `Status:update_success`. Press Power.
+   - `Status:update_failed Reason:Remote is not available` means the remote fell asleep. Nothing
+     was written; press a button and run it again straight away.
+   - The script finds the remote's Bluetooth address itself (the paired device with the HID input
+     profile). If that fails, pass it in: `REMOTE=AA:BB:CC:DD:EE:FF ./write_to_remote.sh <ip>`.
 
 `build_payload.py` sends the code **twice, 1.5 s apart**, because the K12 asks "turn off?" on
 the first press. Add `--once` if your device toggles on a single code.
@@ -71,8 +75,10 @@ the first press. Add `--once` if your device toggles on a single code.
   on through the remote by itself; use an IR blaster for that.
 - If **only Power works and every other button is dead**, the remote lost its Bluetooth
   pairing (IR needs none). Re-pair it.
-- `write_to_remote.sh` is a cleaned-up, plain-`adb` version of the scripts we used; the JSON it
-  sends is byte-for-byte what runs on our remote, but the script itself was rewritten for sharing.
+- `write_to_remote.sh` is a cleaned-up, plain-`adb` version of the scripts we used. Checked on a
+  real stick: the JSON it builds is byte-for-byte what runs on our remote, the address lookup
+  finds the remote, and Fire OS accepts both commands. The final write needs the remote awake at
+  that moment, so press a button first.
 
 ## 2. The remap app (`remap-app/`)
 
